@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="최원일 - 백엔드 개발자 포트폴리오">
+    <meta name="author" content="최원일">
+    <title>최원일 - 백엔드 개발자 포트폴리오</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts - Noto Sans KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            scroll-behavior: smooth;
+            background: #000000;
+            color: #ffffff;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-text {
+            font-size: clamp(4rem, 12vw, 9rem);
+            font-weight: 900;
+            line-height: 0.95;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-line2 {
+            border-left: 3px solid #ffffff;
+            padding-left: 2rem;
+            display: inline-block;
+        }
+
+        .mono-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
+            transition: background 0.4s cubic-bezier(0.23, 1, 0.32, 1),
+                        border-color 0.4s cubic-bezier(0.23, 1, 0.32, 1),
+                        transform 0.4s cubic-bezier(0.23, 1, 0.32, 1),
+                        box-shadow 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .mono-card:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-8px);
+            box-shadow: 0 16px 48px rgba(255, 255, 255, 0.1);
+        }
+
+        .project-number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.08);
+            line-height: 1;
+        }
+
+        .nav-link {
+            position: relative;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            color: rgba(255, 255, 255, 0.5);
+            transition: color 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .nav-link:hover {
+            color: #ffffff;
+        }
+
+        .navbar-scroll {
+            transition: background-color 0.3s ease;
+        }
+
+        hr.divider {
+            border: none;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 0.35rem 0.75rem;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 2px;
+            font-size: 0.7rem;
+            letter-spacing: 0.05em;
+            color: rgba(255, 255, 255, 0.4);
+            text-transform: uppercase;
+        }
+
+        .explore-link {
+            position: relative;
+            display: inline-block;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            color: rgba(255, 255, 255, 0.6);
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .explore-link:hover {
+            color: #ffffff;
+        }
+
+        section {
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar-scroll fixed w-full top-0 z-50 bg-black/80 backdrop-blur-sm border-b border-white/5">
+        <div class="w-full px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <a href="#home" class="text-lg font-black text-white tracking-tight hover:opacity-70 transition">
+                    CHOI.DEV
+                </a>
+
+                <!-- Navigation Links -->
+                <div class="hidden md:flex space-x-16">
+                    <a href="#about" class="nav-link">01 / 소개</a>
+                    <a href="#skills" class="nav-link">02 / 기술</a>
+                    <a href="#projects" class="nav-link">03 / 프로젝트</a>
+                    <a href="#contact" class="nav-link">04 / 연락</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button class="text-white/50 hover:text-white focus:outline-none transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-40 pb-32 px-6 lg:px-8 min-h-screen flex flex-col justify-center relative">
+        <div class="max-w-6xl mx-auto w-full">
+            <div class="fade-in">
+                <!-- Main Heading -->
+                <div class="mb-12">
+                    <h1 class="hero-text text-white mb-4">백엔드</h1>
+                    <div class="hero-text text-gray-700 hero-line2">개발자</div>
+                </div>
+
+                <!-- Subheading -->
+                <div class="mt-16 mb-8">
+                    <p class="text-sm tracking-widest text-gray-600 uppercase font-medium">
+                        최원일 / Backend Developer
+                    </p>
+                </div>
+
+                <!-- Divider -->
+                <hr class="divider my-8 max-w-xs" />
+
+                <!-- Tagline -->
+                <p class="text-xs tracking-widest text-gray-600 uppercase max-w-md">
+                    // 안정적이고 확장 가능한 백엔드 시스템을 구축하는 개발자
+                </p>
+
+                <!-- Explore Link -->
+                <div class="mt-16">
+                    <a href="#about" class="explore-link">
+                        EXPLORE MY WORK ↓
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-6 animate-pulse">
+            <svg class="w-5 h-5 text-white/30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-32 px-6 lg:px-8 bg-white/[0.02] border-y border-white/5">
+        <div class="max-w-6xl mx-auto">
+            <!-- Section Title -->
+            <div class="mb-16 fade-in">
+                <h2 class="text-xs tracking-widest text-gray-600 uppercase">// 소개</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-16 items-start">
+                <!-- Left: Initial Avatar -->
+                <div class="fade-in flex items-center justify-center md:justify-start">
+                    <div class="relative">
+                        <div class="w-32 h-32 md:w-40 md:h-40 border border-white/10 flex items-center justify-center">
+                            <span class="text-8xl md:text-9xl font-black text-white/20">원</span>
+                        </div>
+                        <div class="absolute -bottom-6 left-0 text-xs tracking-widest text-gray-600">최 원 일</div>
+                    </div>
+                </div>
+
+                <!-- Right: Bio -->
+                <div class="fade-in">
+                    <p class="text-sm md:text-base leading-8 text-gray-400 mb-6">
+                        다양한 백엔드 기술을 활용하여 견고하고 확장 가능한 시스템을 설계하고 구현하는 데 전문성을 가지고 있습니다.
+                    </p>
+                    <p class="text-sm md:text-base leading-8 text-gray-400 mb-6">
+                        Python과 Java(Spring Boot)를 주로 사용하며, 데이터베이스 설계, API 개발, 시스템 아키텍처에 깊은 관심을 가지고 있습니다.
+                    </p>
+                    <p class="text-sm md:text-base leading-8 text-gray-400">
+                        팀과의 협업을 중시하며, 지속적인 학습과 코드 개선을 통해 더 나은 솔루션을 만들기 위해 노력합니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-32 px-6 lg:px-8 bg-black">
+        <div class="max-w-6xl mx-auto">
+            <!-- Section Title -->
+            <div class="mb-16 fade-in">
+                <h2 class="text-xs tracking-widest text-gray-600 uppercase">// 기술 스택</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Skill 1 -->
+                <div class="mono-card p-8 text-center fade-in rounded-none">
+                    <div class="text-3xl font-black text-white/10 mb-4">P</div>
+                    <h3 class="text-sm font-bold text-white mb-2 uppercase tracking-widest">Python</h3>
+                    <p class="text-xs text-gray-500">데이터 처리 & 백엔드</p>
+                </div>
+
+                <!-- Skill 2 -->
+                <div class="mono-card p-8 text-center fade-in rounded-none">
+                    <div class="text-3xl font-black text-white/10 mb-4">S</div>
+                    <h3 class="text-sm font-bold text-white mb-2 uppercase tracking-widest">Spring Boot</h3>
+                    <p class="text-xs text-gray-500">Java 웹 프레임워크</p>
+                </div>
+
+                <!-- Skill 3 -->
+                <div class="mono-card p-8 text-center fade-in rounded-none">
+                    <div class="text-3xl font-black text-white/10 mb-4">D</div>
+                    <h3 class="text-sm font-bold text-white mb-2 uppercase tracking-widest">Database</h3>
+                    <p class="text-xs text-gray-500">SQL 설계 & 최적화</p>
+                </div>
+
+                <!-- Skill 4 -->
+                <div class="mono-card p-8 text-center fade-in rounded-none">
+                    <div class="text-3xl font-black text-white/10 mb-4">A</div>
+                    <h3 class="text-sm font-bold text-white mb-2 uppercase tracking-widest">API Design</h3>
+                    <p class="text-xs text-gray-500">REST & 아키텍처</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-32 px-6 lg:px-8 bg-white/[0.01] border-t border-white/5">
+        <div class="max-w-6xl mx-auto">
+            <!-- Section Title -->
+            <div class="mb-16 fade-in">
+                <h2 class="text-xs tracking-widest text-gray-600 uppercase">// 프로젝트</h2>
+            </div>
+
+            <div class="space-y-8">
+                <!-- Project 1 -->
+                <div class="mono-card p-8 md:p-12 rounded-none fade-in group">
+                    <div class="flex gap-8">
+                        <div class="project-number shrink-0">01</div>
+                        <div class="flex-1 min-w-0">
+                            <h3 class="text-lg md:text-xl font-bold text-white mb-3 group-hover:opacity-100 opacity-90 transition">
+                                데이터 처리 시스템
+                            </h3>
+                            <p class="text-sm text-gray-500 mb-4">
+                                대규모 데이터를 효율적으로 처리하는 파이썬 기반 백엔드 시스템
+                            </p>
+                            <div class="flex flex-wrap gap-3 mb-6">
+                                <span class="tag">Python</span>
+                                <span class="tag">FastAPI</span>
+                                <span class="tag">PostgreSQL</span>
+                            </div>
+                            <a href="#" class="text-xs text-gray-500 hover:text-white transition tracking-widest uppercase">
+                                자세히 보기→
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="mono-card p-8 md:p-12 rounded-none fade-in group">
+                    <div class="flex gap-8">
+                        <div class="project-number shrink-0">02</div>
+                        <div class="flex-1 min-w-0">
+                            <h3 class="text-lg md:text-xl font-bold text-white mb-3 group-hover:opacity-100 opacity-90 transition">
+                                마이크로서비스 아키텍처
+                            </h3>
+                            <p class="text-sm text-gray-500 mb-4">
+                                Spring Boot를 이용한 분산 마이크로서비스 기반의 백엔드 플랫폼
+                            </p>
+                            <div class="flex flex-wrap gap-3 mb-6">
+                                <span class="tag">Spring Boot</span>
+                                <span class="tag">Docker</span>
+                                <span class="tag">Kubernetes</span>
+                            </div>
+                            <a href="#" class="text-xs text-gray-500 hover:text-white transition tracking-widest uppercase">
+                                자세히 보기→
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="mono-card p-8 md:p-12 rounded-none fade-in group">
+                    <div class="flex gap-8">
+                        <div class="project-number shrink-0">03</div>
+                        <div class="flex-1 min-w-0">
+                            <h3 class="text-lg md:text-xl font-bold text-white mb-3 group-hover:opacity-100 opacity-90 transition">
+                                실시간 알림 시스템
+                            </h3>
+                            <p class="text-sm text-gray-500 mb-4">
+                                WebSocket을 활용한 실시간 메시지 처리 및 알림 배포 시스템
+                            </p>
+                            <div class="flex flex-wrap gap-3 mb-6">
+                                <span class="tag">WebSocket</span>
+                                <span class="tag">Redis</span>
+                                <span class="tag">Python</span>
+                            </div>
+                            <a href="#" class="text-xs text-gray-500 hover:text-white transition tracking-widest uppercase">
+                                자세히 보기→
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 px-6 lg:px-8 bg-black border-t border-white/5">
+        <div class="max-w-4xl mx-auto text-center">
+            <!-- Section Title -->
+            <div class="mb-20 fade-in">
+                <h2 class="text-xs tracking-widest text-gray-600 uppercase">// 연락하기</h2>
+            </div>
+
+            <!-- Email -->
+            <div class="fade-in mb-12">
+                <p class="text-sm text-gray-500 mb-4 uppercase tracking-widest">이메일</p>
+                <a href="mailto:won2619455@gmail.com" class="text-2xl md:text-3xl font-light text-white hover:text-gray-300 transition break-all">
+                    won2619455@gmail.com
+                </a>
+            </div>
+
+            <!-- Divider -->
+            <hr class="divider my-12 max-w-xs mx-auto" />
+
+            <!-- Social -->
+            <div class="fade-in">
+                <p class="text-sm text-gray-500 mb-8 uppercase tracking-widest">소셜</p>
+                <div class="flex justify-center gap-8">
+                    <!-- GitHub -->
+                    <a href="#" class="border border-white/20 p-4 text-white/50 hover:text-white hover:border-white/50 transition rounded-none">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                    </a>
+
+                    <!-- LinkedIn -->
+                    <a href="#" class="border border-white/20 p-4 text-white/50 hover:text-white hover:border-white/50 transition rounded-none">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.475-2.236-1.986-2.236-1.081 0-1.722.735-2.004 1.442-.103.249-.129.597-.129.946v5.417h-3.554s.047-8.767 0-9.679h3.554v1.371c.425-.654 1.185-1.586 2.882-1.586 2.105 0 3.685 1.375 3.685 4.331v5.563zM5.337 8.855c-1.144 0-1.915-.759-1.915-1.71 0-.951.771-1.71 1.958-1.71 1.187 0 1.914.759 1.915 1.71 0 .951-.771 1.71-1.958 1.71zm1.6 11.597H3.738V9.773h3.199v10.679zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-white/5 py-24 px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto text-center text-xs text-gray-600 tracking-widest uppercase">
+            <p>&copy; 2026 최원일. 모든 권리 보유.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Navbar scroll effect
+        const navbar = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-black');
+            } else {
+                navbar.classList.remove('bg-black');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Set navbar background on load if scrolled
+        if (window.scrollY > 50) {
+            navbar.classList.add('bg-black');
+        }
+    </script>
+</body>
+</html>
